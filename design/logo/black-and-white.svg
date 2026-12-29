@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 188 188">
+  <defs><clipPath id="earth"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+  <circle cx="100" cy="100" r="94" fill="#101012"/>
+  <g clip-path="url(#earth)">
+    <path fill="#FFFFFF" d="M0 112H200V200H0Z"/>
+    <g fill="#FFFFFF"><rect x="95" y="76" width="10" height="42"/><path transform="translate(100 80)" d="M0 4C-8 -20 8 -42 48 -44C50 -12 30 10 0 4Z"/><path transform="translate(100 88) scale(-.78 .78)" d="M0 4C-8 -20 8 -42 48 -44C50 -12 30 10 0 4Z"/></g>
+    <circle cx="100" cy="147" r="17" fill="#101012"/>
+  </g>
+</svg>

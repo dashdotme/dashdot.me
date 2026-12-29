@@ -3,13 +3,17 @@ import { fromHighlighter } from "@shikijs/markdown-it";
 import { createHighlighter } from "shiki";
 import { randomBytes, pbkdf2Sync, createCipheriv } from "node:crypto";
 
+// home page: how many posts to list, and how many older ones to link at the bottom
+const HOME_POSTS = 5;
+const MORE_POSTS = 4;
+
 export default async (eleventyConfig) => {
   // treat src/assets as root for management of favicons etc.
   eleventyConfig.addPassthroughCopy({"src/assets": "."});
 
   // setup syntax highlighting with Shiki
   const highlighter = await createHighlighter({
-    themes: ["catppuccin-mocha", "catppuccin-latte"],
+    themes: ["everforest-dark", "github-light-high-contrast"],
     langs: ["nix", "bash", "terraform",  "python", "rust", "javascript", "typescript", "html", "css", "json", "markdown"],
   });
 
@@ -20,11 +24,17 @@ export default async (eleventyConfig) => {
   }).use(
     fromHighlighter(highlighter, {
     themes: {
-      light: "catppuccin-latte",
-      dark: "catppuccin-mocha"
-      }
+      light: "github-light-high-contrast",
+      dark: "everforest-dark"
+      },
+    // comments: darkened to stay readable on the code background
+    colorReplacements: { "github-light-high-contrast": { "#66707b": "#5f685c" } }
     })
   );
+
+  // let wide tables scroll on small screens
+  md.renderer.rules.table_open = () => '<div class="table"><table>\n';
+  md.renderer.rules.table_close = () => "</table></div>\n";
 
   eleventyConfig.setLibrary("md", md);
 
@@ -36,6 +46,25 @@ export default async (eleventyConfig) => {
   eleventyConfig.addCollection("publicPosts", (collectionApi) => {
     return collectionApi.getFilteredByGlob("src/posts/*.md")
       .filter(post => !post.data.draft);
+  });
+
+  // newest first: the posts listed on the home page
+  const newestFirst = (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/posts/*.md")
+      .filter(post => !post.data.draft)
+      .sort((a, b) => b.date - a.date);
+
+  eleventyConfig.addCollection("homePosts", (collectionApi) =>
+    newestFirst(collectionApi).slice(0, HOME_POSTS));
+
+  // older posts to link at the bottom: featured ones, then the newest. Posts in a
+  // series are featured unless they say `featured: false`; others need `featured: true`
+  eleventyConfig.addCollection("morePosts", (collectionApi) => {
+    const isFeatured = ({ data }) => data.featured ?? Boolean(data.series);
+    const older = newestFirst(collectionApi).slice(HOME_POSTS);
+    const featured = older.filter(isFeatured);
+    const rest = older.filter(post => !isFeatured(post));
+    return [...featured, ...rest].slice(0, MORE_POSTS);
   });
 
   // sections: posts tagged "personal" are personal; everything else defaults to technical
@@ -51,32 +80,15 @@ export default async (eleventyConfig) => {
       .filter(post => !post.data.draft && isPersonal(post));
   });
 
-  // distinct series, each with its parts in reading order
-  eleventyConfig.addCollection("seriesList", (collectionApi) => {
-    const groups = {};
-    collectionApi.getFilteredByGlob("src/posts/*.md")
-      .filter(post => !post.data.draft && post.data.series)
-      .forEach(post => {
-        (groups[post.data.series] ||= []).push(post);
-      });
-    return Object.entries(groups).map(([name, posts]) => ({
-      name,
-      posts: posts.sort((a, b) => new Date(a.date) - new Date(b.date)),
-    }));
-  });
-
-  // group posts (newest first) by calendar year for the index list
-  eleventyConfig.addFilter("groupByYear", (posts) => {
-    const groups = {};
-    [...posts]
-      .sort((a, b) => new Date(b.date) - new Date(a.date))
-      .forEach(post => {
-        const year = new Date(post.date).getUTCFullYear();
-        (groups[year] ||= []).push(post);
-      });
-    return Object.entries(groups)
-      .sort((a, b) => b[0] - a[0])
-      .map(([year, posts]) => ({ year, posts }));
+  // opening words of a rendered post, as plain text, for the home page
+  eleventyConfig.addFilter("excerpt", (html, count = 50) => {
+    const words = (html || "")
+      .replace(/<(pre|table|figure|h[1-6]|sup)\b[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<[^>]+>/g, "")
+      .trim()
+      .split(/\s+/);
+    if (words.length <= count) return words.join(" ");
+    return words.slice(0, count).join(" ").replace(/[.,;:]+$/, "") + "…";
   });
 
   // encrypt content for draft posts

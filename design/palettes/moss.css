@@ -1,0 +1,58 @@
+/* Moss
+   First choice, in use since December 2026.
+   To use it, replace the colour block at the top of src/assets/style.css
+   with everything below. Then update the theme-color values in
+   layouts/base.liquid and src/assets/site.webmanifest, and the icons. */
+:root {
+  --bg: #F7F7EE;          /* page */
+  --surface: #EBEBE2;     /* code, notes */
+  --line: #D8D9D0;
+  --text: #18231B;
+  --text-soft: #404941;   /* excerpts */
+  --text-muted: #5F685C;  /* dates, captions */
+  --link: #486118;
+  --ground: #18301F;      /* sprout and footer */
+  --on-ground: #B9CC86;
+  --on-ground-muted: #91A56C;
+  --ground-line: #405739;
+  --logo-sky: #18301F;
+  --logo-earth: #B9CC86;
+  color-scheme: light;
+}
+
+:root[data-color-scheme="dark"] {
+  --bg: #101812;
+  --surface: #1C241E;
+  --line: #2F3630;
+  --text: #EFF1E6;
+  --text-soft: #C7CAC0;
+  --text-muted: #98A693;
+  --link: #B9CC86;
+  --ground: #B9CC86;
+  --on-ground: #101812;
+  --on-ground-muted: #3A452F;
+  --ground-line: #8F9F69;
+  --logo-sky: #233127;
+  --logo-earth: #B9CC86;
+  color-scheme: dark;
+}
+
+/* same values again, for visitors without JavaScript */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme]) {
+    --bg: #101812;
+    --surface: #1C241E;
+    --line: #2F3630;
+    --text: #EFF1E6;
+    --text-soft: #C7CAC0;
+    --text-muted: #98A693;
+    --link: #B9CC86;
+    --ground: #B9CC86;
+    --on-ground: #101812;
+    --on-ground-muted: #3A452F;
+    --ground-line: #8F9F69;
+    --logo-sky: #233127;
+    --logo-earth: #B9CC86;
+    color-scheme: dark;
+  }
+}
