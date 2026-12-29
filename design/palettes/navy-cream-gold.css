@@ -1,0 +1,58 @@
+/* Navy, cream and gold
+   Second choice. Cream ground and sprout; gold is only for links.
+   To use it, replace the colour block at the top of src/assets/style.css
+   with everything below. Then update the theme-color values in
+   layouts/base.liquid and src/assets/site.webmanifest, and the icons. */
+:root {
+  --bg: #FBF7EE;          /* page */
+  --surface: #EFEBE4;     /* code, notes */
+  --line: #DCD9D4;
+  --text: #1B2233;
+  --text-soft: #434855;   /* excerpts */
+  --text-muted: #6A6255;  /* dates, captions */
+  --link: #855600;
+  --ground: #0C1322;      /* sprout and footer */
+  --on-ground: #F3EAD6;
+  --on-ground-muted: #B9B4A9;
+  --ground-line: #46494F;
+  --logo-sky: #0C1322;
+  --logo-earth: #F3EAD6;
+  color-scheme: light;
+}
+
+:root[data-color-scheme="dark"] {
+  --bg: #0C1322;
+  --surface: #191F2D;
+  --line: #2C323E;
+  --text: #F4F1EA;
+  --text-soft: #CAC9C6;
+  --text-muted: #94A2BA;
+  --link: #FBBF24;
+  --ground: #F3EAD6;
+  --on-ground: #0C1322;
+  --on-ground-muted: #46494F;
+  --ground-line: #B9B4A9;
+  --logo-sky: #1D2942;
+  --logo-earth: #F3EAD6;
+  color-scheme: dark;
+}
+
+/* same values again, for visitors without JavaScript */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme]) {
+    --bg: #0C1322;
+    --surface: #191F2D;
+    --line: #2C323E;
+    --text: #F4F1EA;
+    --text-soft: #CAC9C6;
+    --text-muted: #94A2BA;
+    --link: #FBBF24;
+    --ground: #F3EAD6;
+    --on-ground: #0C1322;
+    --on-ground-muted: #46494F;
+    --ground-line: #B9B4A9;
+    --logo-sky: #1D2942;
+    --logo-earth: #F3EAD6;
+    color-scheme: dark;
+  }
+}

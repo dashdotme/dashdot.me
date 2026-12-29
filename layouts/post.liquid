@@ -1,21 +1,13 @@
 ---
 layout: base.liquid
 ---
-<article class="article article--{{ section }}">
-  <div class="article-topbar">
-    <a href="/" class="back-pill">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
-      All posts
-    </a>
-    <div class="article-author">
-      <div class="article-author-avatar" role="img" aria-label="Dashiell Vallance"></div>
-      <span class="article-author-name">Dashiell Vallance</span>
-      {% include "theme-toggle.liquid" %}
-    </div>
-  </div>
+<div class="wrap">
+  {% include "header.liquid" %}
 
-  <p class="eyebrow eyebrow--{% if section == 'personal' %}coral{% else %}gold{% endif %}">{{ section | capitalize }} · {{ page.date | date: "%B %d, %Y" }}</p>
-  <h1 class="article-title">{{ title }}</h1>
+  <main>
+  <article class="article">
+  <h1>{{ title }}</h1>
+  <div class="meta">{{ page.date | date: "%-d %B %Y" }}, {{ section }}</div>
 
   {% if draft %}
     <div class="draft-gate" id="draft-gate">
@@ -65,25 +57,13 @@ layout: base.liquid
     </script>
   {% else %}
     {% if series %}
-      {% assign seriesPosts = collections | getSeriesPosts: series, page.url %}
+      {% assign seriesPosts = collections | getSeriesPosts: series %}
       {% if seriesPosts.size > 1 %}
-        <div class="series-index">
-          <div class="series-head">
-            <svg class="series-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c.5 3.4 1.6 4.5 5 5-3.4.5-4.5 1.6-5 5-.5-3.4-1.6-4.5-5-5 3.4-.5 4.5-1.6 5-5Z"></path><path d="M18.5 13c.25 1.7.8 2.25 2.5 2.5-1.7.25-2.25.8-2.5 2.5-.25-1.7-.8-2.25-2.5-2.5 1.7-.25 2.25-.8 2.5-2.5Z"></path></svg>
-            <span class="series-name">{{ series }}</span>
-          </div>
-          <ol class="series-list">
-            {% for post in seriesPosts %}
-            <li class="series-item{% if post.url == page.url %} current{% endif %}">
-              {% if post.url == page.url %}
-                <span class="current-post">{{ post.data.title }}</span>
-              {% else %}
-                <a href="{{ post.url }}">{{ post.data.title }}</a>
-              {% endif %}
-            </li>
-            {% endfor %}
-          </ol>
-        </div>
+      {% assign numbers = "zero,one,two,three,four,five,six,seven,eight,nine,ten" | split: "," %}
+      <p class="series">
+        {%- for post in seriesPosts %}{% if post.url == page.url %}Part {{ numbers[post.seriesIndex] }} of {{ series }}.{% endif %}{% endfor %}
+        {%- for post in seriesPosts %}{% unless post.url == page.url %} Part {{ numbers[post.seriesIndex] }} is <a href="{{ post.url }}">{{ post.data.title }}</a>.{% endunless %}{% endfor -%}
+      </p>
       {% endif %}
     {% endif %}
 
@@ -91,9 +71,25 @@ layout: base.liquid
       {{ content }}
     </div>
   {% endif %}
+  </article>
+  </main>
+</div>
 
-  <footer class="article-footer">
-    <p>© <span data-year>2026</span> Dashiell Vallance. All writing is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Please share it freely.</p>
-    <p>Site powered by <a href="https://www.11ty.dev/">11ty</a>. <a href="https://github.com/dashdotme/dashdotme">Source code</a> available under MIT.</p>
-  </footer>
-</article>
+{% assign before = collections.publicPosts | getPreviousCollectionItem: page %}
+{% assign after = collections.publicPosts | getNextCollectionItem: page %}
+<footer class="ground">
+  {% include "sprout.liquid" %}
+  <div class="earth">
+    <div class="wrap">
+      {% unless draft %}
+      {% if before or after %}
+      <nav class="neighbours" aria-label="More posts">
+        {% if before %}<div><span>Before this</span><a href="{{ before.url }}">{{ before.data.title }}</a></div>{% endif %}
+        {% if after %}<div><span>After this</span><a href="{{ after.url }}">{{ after.data.title }}</a></div>{% endif %}
+      </nav>
+      {% endif %}
+      {% endunless %}
+      {% include "licence.liquid" %}
+    </div>
+  </div>
+</footer>
