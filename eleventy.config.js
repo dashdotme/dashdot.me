@@ -3,6 +3,10 @@ import { fromHighlighter } from "@shikijs/markdown-it";
 import { createHighlighter } from "shiki";
 import { randomBytes, pbkdf2Sync, createCipheriv } from "node:crypto";
 
+// home page: how many posts to list, and how many older ones to link at the bottom
+const HOME_POSTS = 5;
+const POPULAR_POSTS = 4;
+
 export default async (eleventyConfig) => {
   // treat src/assets as root for management of favicons etc.
   eleventyConfig.addPassthroughCopy({"src/assets": "."});
@@ -42,6 +46,24 @@ export default async (eleventyConfig) => {
   eleventyConfig.addCollection("publicPosts", (collectionApi) => {
     return collectionApi.getFilteredByGlob("src/posts/*.md")
       .filter(post => !post.data.draft);
+  });
+
+  // newest first: the posts listed on the home page
+  const newestFirst = (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/posts/*.md")
+      .filter(post => !post.data.draft)
+      .sort((a, b) => b.date - a.date);
+
+  eleventyConfig.addCollection("homePosts", (collectionApi) =>
+    newestFirst(collectionApi).slice(0, HOME_POSTS));
+
+  // the most viewed posts that the home page doesn't list; ties go to the newest
+  eleventyConfig.addCollection("popularPosts", (collectionApi) => {
+    const views = (post) => post.data.views?.[post.url] || 0;
+    return newestFirst(collectionApi)
+      .slice(HOME_POSTS)
+      .sort((a, b) => views(b) - views(a))
+      .slice(0, POPULAR_POSTS);
   });
 
   // sections: posts tagged "personal" are personal; everything else defaults to technical

@@ -13,7 +13,7 @@ layout: base.liquid
       </div>
     </div>
 
-    {% for post in collections.publicPosts reversed %}
+    {% for post in collections.homePosts %}
     <article class="post">
       <h2>{{ post.data.title }}</h2>
       <div class="meta">{{ post.date | date: "%-d %B %Y" }}, {{ post.data.section }}</div>
@@ -28,11 +28,13 @@ layout: base.liquid
   {% include "sprout.liquid" %}
   <div class="earth">
     <div class="wrap">
-      {% if upcoming.size > 0 %}
-      <ul class="seeds" aria-label="Coming up">
-        {% for title in upcoming %}<li>{{ title }}</li>
-        {% endfor %}
-      </ul>
+      {% if collections.popularPosts.size > 0 %}
+      <nav aria-label="Popular posts">
+        <ul class="seeds">
+          {% for post in collections.popularPosts %}<li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
       {% endif %}
       {% include "licence.liquid" %}
     </div>

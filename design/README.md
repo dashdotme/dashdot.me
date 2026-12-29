@@ -30,9 +30,12 @@ white. The header logo takes its colours from `--logo-sky` and `--logo-earth`.
 - One quiet column with system fonts and small headings.
 - The sprout stands on the footer, which is the ground. Light and dark mode
   swap the sky and the earth.
-- Posts coming up are listed in the ground, with no heading. Edit
-  `src/_data/upcoming.json`, and remove a title once its post is published.
-  With an empty list (`[]`), only the licence line shows.
+- The home page lists the newest five posts. The ground links to the four most
+  viewed of the rest, with no heading, and stays empty until there are more
+  than five posts. Both numbers are at the top of `eleventy.config.js`.
+- Views come from Cloudflare at build time (`src/_data/views.js`), using the
+  build variables `ANALYTICS_TOKEN` and `ANALYTICS_ZONE_ID`. Without them, the
+  links are the newest first.
 - The home page shows the first 50 words of each post. The whole post is
   clickable.
 - A `---` in a post becomes a dash and a dot.

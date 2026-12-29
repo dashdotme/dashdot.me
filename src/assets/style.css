@@ -198,7 +198,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .licence { margin: 0; font-size: 14px; color: var(--on-ground-muted); }
 .licence a { text-decoration: underline; }
-.seeds + .licence, .neighbours + .licence {
+nav + .licence {
   margin-top: 40px;
   padding-top: 20px;
   border-top: 1px solid var(--ground-line);
