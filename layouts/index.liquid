@@ -28,10 +28,10 @@ layout: base.liquid
   {% include "sprout.liquid" %}
   <div class="earth">
     <div class="wrap">
-      {% if collections.popularPosts.size > 0 %}
-      <nav aria-label="Popular posts">
+      {% if collections.morePosts.size > 0 %}
+      <nav aria-label="More posts">
         <ul class="seeds">
-          {% for post in collections.popularPosts %}<li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+          {% for post in collections.morePosts %}<li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
           {% endfor %}
         </ul>
       </nav>
