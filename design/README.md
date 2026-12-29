@@ -34,9 +34,10 @@ white. The header logo takes its colours from `--logo-sky` and `--logo-earth`.
   swap the sky and the earth.
 - The home page lists the newest five posts. The ground links to up to four
   older ones, with no heading, and stays empty until there are more than five
-  posts. Add `featured: true` to the top of a post to put it there first; the
-  newest of the rest fill any gaps. Both numbers are at the top of
-  `eleventy.config.js`.
+  posts. Featured posts come first, and the newest of the rest fill any gaps.
+  Posts in a series are featured by default; `featured: true` or
+  `featured: false` at the top of a post overrides that. Both numbers are at
+  the top of `eleventy.config.js`.
 - The home page shows the first 50 words of each post. The whole post is
   clickable.
 - Projects in the footer come from `src/_data/projects.json`.

@@ -57,11 +57,13 @@ export default async (eleventyConfig) => {
   eleventyConfig.addCollection("homePosts", (collectionApi) =>
     newestFirst(collectionApi).slice(0, HOME_POSTS));
 
-  // older posts to link at the bottom: those marked `featured: true`, then the newest
+  // older posts to link at the bottom: featured ones, then the newest. Posts in a
+  // series are featured unless they say `featured: false`; others need `featured: true`
   eleventyConfig.addCollection("morePosts", (collectionApi) => {
+    const isFeatured = ({ data }) => data.featured ?? Boolean(data.series);
     const older = newestFirst(collectionApi).slice(HOME_POSTS);
-    const featured = older.filter(post => post.data.featured);
-    const rest = older.filter(post => !post.data.featured);
+    const featured = older.filter(isFeatured);
+    const rest = older.filter(post => !isFeatured(post));
     return [...featured, ...rest].slice(0, MORE_POSTS);
   });
 
