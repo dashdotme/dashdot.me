@@ -38,5 +38,7 @@ white. The header logo takes its colours from `--logo-sky` and `--logo-earth`.
   links are the newest first.
 - The home page shows the first 50 words of each post. The whole post is
   clickable.
+- Projects in the footer come from `src/_data/projects.json`.
 - A `---` in a post becomes a dash and a dot.
-- Header links are text, so the light/dark toggle is the only icon.
+- Header links are text, so the light/dark toggle is the only icon. It is the
+  logo's disc without the sprout: the sun is up by day, in the ground at night.

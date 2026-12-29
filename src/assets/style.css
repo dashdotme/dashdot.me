@@ -115,24 +115,29 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-links a { padding: 10px 0; color: var(--text-muted); }
 .site-links a:hover { color: var(--text); }
 
+/* the logo's disc, without the sprout: the sun is up by day and in the ground at night */
 .theme-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin-right: -12px;
+  margin-right: -10px;
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
-  color: var(--text-muted);
+  color: var(--ground);
   cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.theme-toggle:hover { color: var(--text); }
-.theme-icon-sun { display: none; }
-.theme-icon-moon { display: contents; }
-[data-color-scheme="dark"] .theme-icon-sun { display: contents; }
-[data-color-scheme="dark"] .theme-icon-moon { display: none; }
+.theme-toggle svg { display: block; }
+.theme-toggle:hover { opacity: .8; }
+.theme-toggle:focus-visible { outline-width: 2px; outline-offset: -5px; }
+.theme-sun { fill: currentColor; transition: transform .35s ease, fill .35s ease; }
+[data-color-scheme="dark"] .theme-sun { fill: var(--bg); transform: translateY(9.4px); }
+@media (prefers-reduced-motion: reduce) { .theme-sun { transition: none; } }
 :root:not([data-color-scheme]) .theme-toggle { display: none; }
 
 /* ==========================================
@@ -198,11 +203,22 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .licence { margin: 0; font-size: 14px; color: var(--on-ground-muted); }
 .licence a { text-decoration: underline; }
-nav + .licence {
-  margin-top: 40px;
-  padding-top: 20px;
+.earth nav + nav, nav + .licence {
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--ground-line);
 }
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.projects a { font-weight: 600; }
+.projects span { display: block; font-size: 14px; line-height: 1.45; color: var(--on-ground-muted); }
 
 /* ==========================================
    ARTICLE

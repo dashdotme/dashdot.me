@@ -1,0 +1,6 @@
+<nav aria-label="My projects">
+  <ul class="projects">
+    {% for project in projects %}<li><a href="{{ project.url }}">{{ project.name }}</a> <span>{{ project.about }}</span></li>
+    {% endfor %}
+  </ul>
+</nav>

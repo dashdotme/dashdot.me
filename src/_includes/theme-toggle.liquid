@@ -1,4 +1,7 @@
 <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">
-  <span class="theme-icon-sun">{% include "sun.svg" %}</span>
-  <span class="theme-icon-moon">{% include "moon.svg" %}</span>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M2 13H22A10 10 0 0 1 2 13Z" fill="currentColor"/>
+    <circle class="theme-sun" cx="12" cy="8" r="2.6"/>
+  </svg>
 </button>
