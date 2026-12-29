@@ -27,7 +27,9 @@ white. The header logo takes its colours from `--logo-sky` and `--logo-earth`.
 
 ## How the site works
 
-- One quiet column with system fonts and small headings.
+- One quiet column with small headings. Figtree for headings and labels, Source
+  Serif 4 for the writing. Both are self-hosted from `src/assets/fonts`, under
+  the SIL Open Font License.
 - The sprout stands on the footer, which is the ground. Light and dark mode
   swap the sky and the earth.
 - The home page lists the newest five posts. The ground links to up to four
